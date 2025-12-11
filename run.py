@@ -17,7 +17,6 @@ response = requests.get(api_url, params=params)
 
 if response.status_code == 200:
     data = response.json()
-    print(data[0])
 else:
     print(f'Ошибка: {response.status_code}')
 
@@ -52,7 +51,6 @@ for dat in data:
                     'price_per_item': price_per_item,
                     'discount_per_item': discount_per_item,
                     'total_price': total_price})
-print(new_data[0])
 
 database = PGDatabase(
     host=DATABASE_CREDS['HOST'],
