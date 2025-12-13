@@ -2,11 +2,14 @@ import requests
 import json
 from datetime import timedelta, datetime
 import configparser
+import os
 
 from pgdb import PGDatabase
 
+dirname = os.path.dirname(__file__)
+
 config = configparser.ConfigParser()
-config.read('config.ini')
+config.read(os.path.join(dirname, "config.ini"))
 
 DATABASE_CREDS = config['Database']
 api_url = config['Url']['API_URL']
